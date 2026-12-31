@@ -1,5 +1,6 @@
 const {chromium}=require('playwright');
 const assert=require('node:assert/strict');
+const checkMapPin=require('./map-pin.cjs');
 const base=process.env.ATLAS_URL||'http://127.0.0.1:8080/';
 
 (async()=>{
@@ -75,9 +76,7 @@ const base=process.env.ATLAS_URL||'http://127.0.0.1:8080/';
       const checkSplit=async()=>{
         const map=await $('#map').boundingBox(),guide=await $('#guide').boundingBox();
         assert.ok(map.height>120&&map.y+map.height<=guide.y+1,'story covers map');
-        const pin=await $('#marker circle').first().boundingBox();
-        assert.ok(await page.evaluate(({x,y,width,height})=>
-          !!document.elementFromPoint(x+width/2,y+height/2)?.closest('#map'),pin));
+        await checkMapPin(page);
       };
       await checkSplit();
       await click('#guide .growPane');

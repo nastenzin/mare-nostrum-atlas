@@ -1,6 +1,8 @@
 # Mare Nostrum Atlas 版本说明
 
-## 0.1.0 候选版
+## 0.1.0
+
+[在线地图](https://nastenzin.github.io/mare-nostrum-atlas/) · [下载与校验文件](https://github.com/nastenzin/mare-nostrum-atlas/releases/tag/v0.1.0)
 
 本版提供中英双语的地中海历史地图。解压项目，在根目录运行 `python serve.py --open`。Windows 用户也可以双击 [启动地图.cmd](启动地图.cmd)。浏览器通过本机服务读取地图。详细步骤见[安装与校验](docs/RELEASE.md)。
 

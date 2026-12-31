@@ -1,6 +1,7 @@
 // Integration coverage for the two-pane guide. Set SKIP_CK3=1 on static builds.
 const assert=require('node:assert/strict');
 const {chromium}=require('playwright');
+const checkMapPin=require('./map-pin.cjs');
 const base=process.env.ATLAS_URL||'http://127.0.0.1:8080/';
 (async()=>{
   const browser=await chromium.launch({channel:process.env.BROWSER_CHANNEL||'chrome',headless:true});
@@ -19,13 +20,7 @@ const base=process.env.ATLAS_URL||'http://127.0.0.1:8080/';
       if(query.includes('mode=ck3'))await $('body.ck').waitFor();
     };
     const search=async word=>{await $('#lookup').fill(word);await $('#lookup').press('Enter');};
-    const checkPin=async()=>{
-      const p=await $('#marker circle').first().boundingBox();
-      const m=await $('#map').boundingBox();
-      const x=p.x+p.width/2,y=p.y+p.height/2;
-      assert.ok(x>m.x&&x<m.x+m.width&&y>m.y&&y<m.y+m.height);
-      assert.ok(await page.evaluate(([x,y])=>Boolean(document.elementFromPoint(x,y)?.closest('#map')),[x,y]));
-    };
+    const checkPin=()=>checkMapPin(page);
     await open('?y=395');
     assert.ok(await $('#guideBody').isVisible());
     const view=await $('#map').boundingBox();

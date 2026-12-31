@@ -1,5 +1,7 @@
 # Mare Nostrum Atlas
 
+**[Open the online atlas](https://nastenzin.github.io/mare-nostrum-atlas/?lang=en)** · [Explore 1066](https://nastenzin.github.io/mare-nostrum-atlas/?lang=en&series=1066&event=hastings) · [Download the local edition](https://github.com/nastenzin/mare-nostrum-atlas/releases/latest)
+
 [中文首页](../README.md) · [Sources and credits](../ATTRIBUTION.md) · [Application licence](../LICENSE)
 
 Explore the Mediterranean, Europe, North Africa and western Asia from **3000 BCE to 1913 CE**. Pick a city to follow changes at one location, or open an event to compare the years around it. The map, guide and search interface support English and Chinese.

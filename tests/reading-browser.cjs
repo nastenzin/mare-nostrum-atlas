@@ -1,6 +1,7 @@
 // Browser checks for the reading layout, including the cache-free static atlas.
 const assert=require('node:assert/strict');
 const {chromium}=require('playwright');
+const checkMapPin=require('./map-pin.cjs');
 const base=process.env.ATLAS_URL||'http://127.0.0.1:8080/';
 (async()=>{
   const browser=await chromium.launch({channel:process.env.BROWSER_CHANNEL||'chrome',headless:true});
@@ -20,14 +21,7 @@ const base=process.env.ATLAS_URL||'http://127.0.0.1:8080/';
       if(query.includes('mode=ck3'))await $('body.ck').waitFor();
       await settle();
     }
-    async function pin(){
-      await settle();
-      const p=await rect('#marker circle');
-      assert.ok(p);
-      const x=p.x+p.width/2,y=p.y+p.height/2;
-      assert.ok(await page.evaluate(([x,y])=>!!document.elementFromPoint(x,y)?.closest('#map'),[x,y]),
-        'pin obscured at '+x+', '+y);
-    }
+    const pin=()=>checkMapPin(page);
     async function layout(){
       await settle();
       const issues=await page.evaluate(()=>{

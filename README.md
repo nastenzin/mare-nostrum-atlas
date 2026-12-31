@@ -1,5 +1,9 @@
 # Mare Nostrum Atlas
 
+**[在线浏览地图](https://nastenzin.github.io/mare-nostrum-atlas/)** · [查看 1066 年专题](https://nastenzin.github.io/mare-nostrum-atlas/?series=1066&event=hastings) · [下载本地版](https://github.com/nastenzin/mare-nostrum-atlas/releases/latest)
+
+在线版可直接浏览传统地图和历史索引。CK3 头衔与家谱对照需要[在本机生成数据](docs/CK3.md#本机构建与复核)。
+
 **地中海历史时序地图** · [English](docs/ENGLISH.md) · [导览](docs/EXAMPLES.md) · [年表](docs/GUIDE.md#条目与来源) · [百科](docs/WIKI.md) · [安装](docs/RELEASE.md) · [版本说明](CHANGELOG.md)
 
 沿时间轴浏览**公元前 3000 年到公元 1913 年**的欧洲、北非和西亚。选中一座城市，查看历代地图上哪些政权的疆域覆盖了这里。也可以从一场战役出发，查前后纪事、关联人物和资料出处。

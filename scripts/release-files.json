@@ -140,6 +140,7 @@
     "tests/guide.test.js",
     "tests/location-browser.cjs",
     "tests/location.test.js",
+    "tests/map-pin.cjs",
     "tests/openings-browser.cjs",
     "tests/reading-browser.cjs",
     "tests/render-browser.cjs",
