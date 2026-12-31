@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Mare Nostrum Atlas · 地中海历史地图集</title>
+  <link rel="stylesheet" href="src/atlas.css">
+  <link rel="stylesheet" href="src/guide.css">
+  <link rel="stylesheet" href="src/wiki.css">
+  <link rel="stylesheet" href="src/reading.css">
+  <link rel="icon" href="src/rose.svg">
+</head>
+<body>
+  <header>
+    <div class="brand"><img src="src/rose.svg" alt=""><div>Mare Nostrum <em>Atlas</em>
+      <small data-en="Historical maps of the Mediterranean">地中海历史地图集</small></div>
+    </div>
+    <section class="date">
+      <button id="prev" data-tip="Previous year" title="上一年">‹</button>
+      <form id="jump">
+        <h1 id="era"></h1>
+        <div><select id="bc" aria-label="纪元" data-label="Era"><option value="BCE" data-en="BCE">公元前</option><option value="CE" data-en="CE" selected>公元</option></select>
+        <input id="year" value="395" type="number" min="1" max="3000" required aria-label="年份" data-label="Year"><span id="yearUnit" data-en="">年</span>
+        <select id="month" aria-label="月份" data-label="Month" hidden></select>
+        <select id="day" aria-label="日" data-label="Day" hidden></select>
+        <button id="go" title="跳转" data-tip="Go to year">↵</button></div>
+      </form>
+      <button id="next" data-tip="Next year" title="下一年">›</button>
+    </section>
+    <nav>
+      <div id="modes"><button id="traditional" data-en="History" aria-pressed="true">传统地图</button><button id="feudal" data-en="CK3" aria-pressed="false" aria-label="CK3 风格地图" data-label="CK3 map">CK3</button></div>
+      <button id="language" title="English">EN</button>
+      <button id="about" title="数据来源" data-tip="Sources"><i>i</i></button>
+    </nav>
+  </header>
+  <main>
+    <aside class="card" id="guide" aria-label="历史检索" data-label="Explore history">
+      <div id="guideTitle">
+      <button id="guideToggle" aria-controls="guideBody" aria-expanded="true">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6Q7 2 2 4V19Q7 17 12 21Q17 17 22 19V4Q17 2 12 6V21M5 8L9 9M5 12L9 13M15 9L19 8M15 13L19 12"/></svg>
+        <span data-en="Explore">历史检索</span><span class="caret">⌃</span>
+      </button>
+      <button id="openWiki" data-en="Wiki index" aria-haspopup="dialog">百科索引</button>
+      <button class="growPane" aria-controls="guideBody" aria-pressed="false" aria-label="展开阅读" data-label="Expand reading area"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 11 6-6 6 6M6 19l6-6 6 6"/></svg></button>
+      </div>
+      <div id="guideBody">
+        <label id="lookupBox">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.8"/><path d="M15 15L21 21"/></svg>
+          <input type="search" id="lookup" aria-label="全局搜索" data-label="Search the atlas" autocomplete="off" aria-controls="guideContent" maxlength="96">
+          <kbd>/</kbd>
+        </label>
+        <div id="sections">
+          <button id="openEvents" data-en="Events" aria-pressed="true">重大事件</button>
+          <button id="openPlaces" data-en="Place history" aria-pressed="false">政区沿革</button>
+        </div>
+        <section id="guideContent"></section>
+      </div>
+    </aside>
+    <div id="stage">
+    <svg id="map" xmlns="http://www.w3.org/2000/svg" aria-label="地中海地图" data-label="Mediterranean map">
+      <defs>
+        <defs id="upperPatterns"/>
+        <pattern id="hatch" patternUnits="userSpaceOnUse" width="18" height="18" patternTransform="rotate(38)">
+          <rect width="18" height="18" fill="#cfc1a6"/><path d="M0 0V18" stroke="#776f61" stroke-width="1.4"/>
+        </pattern>
+        <pattern id="conflictHatch" patternUnits="userSpaceOnUse" width="18" height="18">
+          <rect width="18" height="18" fill="#f5cfad"/><path d="M0 0L18 18M0 18L18 0" stroke="#9c3d29" stroke-width="1.7"/>
+        </pattern>
+        <clipPath id="region"><path id="mask"/></clipPath>
+        <clipPath id="landClip"><path id="landShape" clip-rule="evenodd"/></clipPath>
+        <pattern id="sourceStripe" patternUnits="userSpaceOnUse" width="22" height="22" patternTransform="rotate(-35)">
+          <path d="M0 0V22" stroke="#fbf0c9" stroke-opacity=".82" stroke-width="1.4"/>
+        </pattern>
+      </defs>
+      <defs id="sourceClips"></defs>
+      <g clip-path="url(#region)">
+        <path id="grid"/>
+        <use href="#landShape" class="shore outer"/>
+        <use href="#landShape" class="shore middle"/>
+        <use href="#landShape" class="shore inner"/>
+        <use href="#landShape" class="land" fill-rule="evenodd"/>
+        <image id="terrain" href="data/relief.webp" preserveAspectRatio="none" clip-path="url(#landClip)"/>
+        <g id="borders"></g>
+        <path id="frontiers" fill="none" pointer-events="none"/>
+        <path id="rivers"/>
+        <path id="lakes" fill-rule="evenodd"/>
+      </g>
+      <path id="outside" fill-rule="evenodd" pointer-events="none" fill="#e6dac0" stroke="#aa956a"/>
+      <g id="labels"></g>
+      <g id="marker" pointer-events="none"></g>
+    </svg>
+    <div class="paper"></div>
+    <div id="tools">
+      <button id="plus" data-tip="Zoom in" title="放大">+</button>
+      <button id="minus" data-tip="Zoom out" title="缩小">−</button>
+      <button id="home" data-tip="Mediterranean view" title="地中海视角"><svg viewBox="0 0 24 24"><path d="M9 4H4v5M15 4h5v5M4 15v5h5M15 20h5v-5"/><circle cx="12" cy="12" r="3"/></svg></button>
+      <button id="layers" data-tip="Layers" title="图层" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M2 8l10-5 10 5-10 5zM2 12l10 5 10-5M2 16l10 5 10-5"/></svg></button>
+      <button id="focusMap" aria-pressed="false" aria-keyshortcuts="F" aria-label="专注地图" data-label="Focus map" title="专注地图（F）" data-tip="Focus map (F)">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6m0-6-7 7M4 14v6h6m-6 0 7-7"/><path d="M20 11h-7V4m0 7 7-7M11 20v-7H4m7 0-7 7"/></svg>
+      </button>
+    </div>
+    <div class="card" id="options" hidden>
+      <label><input type="checkbox" checked data-layer="borders"><span data-en="Boundaries">疆域着色</span></label>
+      <label id="frontierOption" hidden><input type="checkbox" checked data-layer="frontiers"><span data-en="Emphasise realm borders">加深政权交界</span></label>
+      <label><input type="checkbox" checked data-layer="labels"><span data-en="Labels">名称标注</span></label>
+      <label><input type="checkbox" checked data-layer="terrain"><span data-en="Relief">地形晕渲</span></label>
+      <label id="groupOption"><input type="checkbox" id="groups"><span data-en="Aggregate outlines">集合轮廓</span></label>
+      <label id="upperOption" hidden><input type="checkbox" id="upperRealm" checked><span data-en="Show inferred realms">显示推定归属</span></label>
+      <label id="coastOption" hidden><input type="checkbox" id="coastFit"><span data-en="Estimated coastal fringe">显示海岸补边推测</span></label>
+      <button id="all" data-en="Fit study area">查看研究全域</button>
+    </div>
+    <div id="scale"><img src="src/rose.svg" alt=""><div id="bar"></div></div>
+    <button id="credit"></button>
+    <div id="message" role="status">正在载入地图…</div>
+    <div id="ckError" role="alert" hidden>
+      <span data-en="CK3 needs a local installation. You can keep browsing the historical map here.">CK3 对照需要在本机运行。在线版可继续浏览传统地图。</span>
+      <a href="https://github.com/nastenzin/mare-nostrum-atlas/blob/main/docs/CK3.md" target="_blank" rel="noopener" data-en="Local setup guide">本机构建说明</a>
+      <button id="closeLocalNotice" aria-label="关闭" data-label="Close">×</button>
+    </div>
+    <div id="tip" hidden></div>
+    </div>
+    <aside class="card" id="legend">
+      <button id="toggle" aria-controls="panel" aria-expanded="true"><span id="legendTitle"></span><b id="count" aria-live="polite"></b><span class="caret">⌃</span></button>
+      <button class="growPane" aria-controls="panel" aria-pressed="false" aria-label="展开阅读" data-label="Expand reading area"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 11 6-6 6 6M6 19l6-6 6 6"/></svg></button>
+      <div id="panel">
+        <section id="ckControls" hidden>
+          <select id="lens" aria-label="查看图层" data-label="Map lens">
+            <option value="realm" data-en="Realms">政权与领主</option>
+            <option value="review" data-en="Allegiance review">归属复核</option>
+            <option value="bookmark" data-en="Bookmark audit">开局归属核对</option>
+            <option value="continuity" data-en="Three-year estimates">跨年归属推演</option>
+            <option value="history" data-en="Historical gap fill">史料补图</option>
+            <option value="estimate" data-en="Estimated allegiance">家谱与归属推测</option>
+            <option value="regional" data-en="Recorded liege titles">地方上级对照</option>
+            <option value="vassal" data-en="Vassals">直属封臣</option>
+            <option value="county" data-en="Counties">伯爵领</option>
+            <option value="duchy" data-en="De jure duchies">法理公国</option>
+            <option value="kingdom" data-en="De jure kingdoms">法理王国</option>
+            <option value="empire" data-en="De jure empires">法理帝国</option>
+            <option value="house" data-en="Dynasties">统治家族</option>
+            <option value="culture" data-en="Seat culture">首府文化</option>
+            <option value="faith" data-en="Seat rite or faith">首府礼仪与信仰</option>
+            <option value="evidence" data-en="Holder evidence">持有人证据</option>
+          </select>
+          <button id="coverage" title="查看证据分级" data-tip="Show evidence levels"></button>
+          <div id="trend" hidden>
+            <small data-en="Jan 1 each year · select to visit">历年元旦覆盖率 · 点选跳转</small>
+            <canvas id="plot" width="624" height="128" aria-label="持有人和政权归属覆盖率" data-label="Holder and realm coverage"></canvas>
+            <input id="sampleYear" type="range" min="867" max="1178" aria-label="元旦样本年" data-label="January sample year">
+            <small id="sampleReadout"></small>
+          </div>
+        </section>
+        <article id="detail" hidden></article>
+        <section id="list">
+          <div id="reviewFilters" role="group" aria-label="按复核结果筛选列表" data-label="Filter list by review result" hidden></div>
+          <input type="search" id="search" data-label="Filter units" aria-label="筛选政权" placeholder="搜索当年政权">
+          <div id="items"></div>
+        </section>
+        <p id="note"></p>
+      </div>
+    </aside>
+  </main>
+  <footer>
+    <section id="transport">
+      <button id="play" title="播放" data-tip="Play" disabled>▶</button>
+      <select id="landmark" aria-label="历史节点" data-label="Key dates"></select>
+    </section>
+    <section id="time">
+      <div id="ticks"></div>
+      <input type="range" min="0" max="100000" value="0" id="slider" aria-label="时间轴" data-label="Timeline">
+      <div id="shortcuts"></div>
+    </section>
+  </footer>
+  <dialog id="sources"><button class="close" title="关闭" data-tip="Close">×</button><h2 data-en="Sources & scope">数据与范围</h2>
+    <p data-en="The map covers Europe, North Africa and western Asia. Historical outlines are approximate. The data do not establish effective control. Uncoloured areas may lack coverage.">范围涵盖欧洲、北非和西亚。历史疆域为近似示意，控制性质未核实。未着色区域可能缺少记录。</p>
+    <p data-en="This atlas spans 3000 BCE to 1913 CE, the last full year before World War I. Source intervals extending beyond 1913 are clipped for display.">图集覆盖公元前 3000 年至公元 1913 年。1913 年是一战前最后一个完整年份。跨越此年的记录只展示至图集终点。</p>
+    <div id="bibliography"></div>
+    <p data-en="Explore includes selected events and local administrative changes with links to individual sources. Pins are modern reference points. Cliopatria intervals show which outlines cover a point, including gaps and overlaps. They cannot establish a city's legal status.">历史检索收录部分重大事件和地方建制变更，逐条附来源。定位点只供今地对照。Cliopatria 各年轮廓可能重叠或缺失，不能据此确定城市的行政隶属。</p>
+    <section id="ckSources" hidden>
+      <h3>CK3 · <span id="ckVersion"></span></h3>
+      <p data-en="Local base files only. This is a reconstruction from dated title and family records. Game scripts, DLC and mods are not simulated. The three dates are bookmarks, not verified save states.">仅使用本机基础文件。根据头衔与家谱的日期记录重建，不模拟游戏脚本、DLC 或模组。三个开局日来自游戏，未与运行中的存档逐项比对。</p>
+      <p data-en="Counties are aggregated from local province codes, registered with Natural Earth city positions and clipped at the atlas coastline. Optional translucent coastal fringes are estimates and are excluded from comparisons. Missing liege records do not establish independence.">由本机省份编号合并伯爵领，按 Natural Earth 城镇点配准并裁至图集海岸线。地理位置有误差。半透明海岸补边是可选推测，不参与面积比对。缺少上级记录不代表独立。</p>
+      <p data-en="Historical gap fill uses annual Cliopatria extents only outside bookmark dates. Stripes indicate intersections for untraced counties. A match requires at least 80% coverage and at most 10% combined coverage by other records. It assigns neither a ruler nor a liege.">史料补图只在非开局日采用 Cliopatria 年度范围。浅色条纹表示政权未追溯且符合条件的相交部分。主记录需覆盖至少 80%，其他记录覆盖比例合计不得超过 10%。不据此指定领主或持有人。</p>
+      <p data-en="A · Dated holding and lifespan agree. B · Only one living child received another title from the parent on the date of death. C · One recorded living child without a transfer. D · No reliable holder. Leads B and C stay separate from recorded holders.">A · 持有记录与生卒相符。B · 在世子女中仅一人在原持有人去世当天承接其其他头衔。C · 仅知一名在世子女，无同日承接佐证。D · 未找到可靠持有人。B、C 只作候选。</p>
+      <p data-en="In Realms, pale stripes show a recorded chain to a kingdom or empire with a living holder. Lower holders may be missing, or the empire above a kingdom may be unresolved. Red crosshatching flags conflicting evidence. De jure territory alone never supplies these colours. Turn off Show inferred realms in Layers for the original map.">「政权与领主」中的浅色斜纹表示上级记录能追到在任国王或皇帝，但下级持有人有缺口，或王国之上的帝国归属未定。红色交叉纹表示线索冲突。不单凭法理归属补色。在图层中关闭「显示推定归属」可恢复原图。</p>
+      <p data-en="Allegiance review preserves traced paths and all bookmarks. It requires two consistent clues from a recorded liege path, a B lead's other holdings and the distribution of traced counties within a single Cliopatria outline. A C lead can flag disagreement only. The spatial comparison requires at least five supporting counties and three supporting holders with 90% agreement on both measures. Hatching with crossed lines flags disagreement.">归属复核保留已追溯路径和三个开局。上级路径、B 级候选人持有的其他头衔、同一 Cliopatria 轮廓内的可追溯样本，至少两类线索相符且无冲突才补色。C 级仅可提示冲突。空间比对要求至少 5 个伯爵领和 3 名持有人支持同一政权，两项占比均达到 90%。红色交叉纹表示线索冲突。</p>
+    </section>
+    <p data-en="Regional extraction, repairs, simplification and year conversion by Mare Nostrum Atlas. Modern physical geography is for orientation.">本项目做了区域裁剪、修复、简化与年份转换。现代自然地理仅用于定位。</p>
+    <a href="https://github.com/nastenzin/mare-nostrum-atlas/blob/main/ATTRIBUTION.md" rel="noopener" target="_blank" data-en="Full credits & licences">完整署名与许可</a>
+  </dialog>
+  <dialog id="wikiIndex" aria-labelledby="wikiTitle">
+    <form method="dialog"><button class="close" title="关闭" data-tip="Close" aria-label="关闭" data-label="Close">×</button></form>
+    <h2 id="wikiTitle" data-en="Wikipedia index">维基百科索引</h2>
+    <div id="wikiTabs" role="group" aria-label="索引类别" data-label="Index category">
+      <button data-section="people" data-en="People">人物</button>
+      <button data-section="places" data-en="Places">地名</button>
+      <button data-section="events" data-en="Events">历史事件</button>
+      <button data-section="polities" data-en="Polities">政权</button>
+    </div>
+    <div id="wikiPath" hidden></div>
+    <div id="wikiSearch">
+      <input id="wikiQuery" type="search" autofocus autocomplete="off" aria-label="搜索索引" data-label="Search index">
+      <select id="wikiScope" aria-label="选择人物范围" data-label="People in scope"></select>
+    </div>
+    <div id="wikiCrowns" hidden>
+      <select id="wikiCrown" aria-label="选择头衔" data-label="Title"></select>
+      <select id="wikiStatus" aria-label="词条匹配情况" data-label="Article coverage">
+        <option value="" data-en="All matches">全部状态</option>
+        <option value="linked" data-en="Article">有直链</option>
+        <option value="pending" data-en="Search only">仅搜索</option>
+      </select>
+    </div>
+    <p id="wikiCount" role="status"></p>
+    <div id="wikiRows"></div>
+    <p id="wikiPeriods" hidden data-en="CK3 records within 867–1178. Map opens on the first matching day and selects a county when the recorded chain leads to this title.">日期按本机 CK3 记录，仅显示 867–1178 年。地图打开匹配的第一天，有明确隶属记录时选中一个相关伯爵领。</p>
+    <p id="wikiHint" data-en="External links open in a new tab. Related topics provide context. Search links indicate an unverified match or a missing language edition.">外部链接在新标签页打开。「相关词条」供延伸阅读。未核定身份或缺少对应语言词条时提供搜索。</p>
+  </dialog>
+  <script type="module" src="src/app.js"></script>
+</body>
+</html>

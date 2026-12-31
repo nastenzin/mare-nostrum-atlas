@@ -1,0 +1,81 @@
+/* The reading links are separate from the source line and from map actions. */
+#guideTitle{display:flex;gap:10px;align-items:center;justify-content:space-between;flex:none}
+#guideToggle[aria-expanded=true]{flex:1}
+#guideToggle[aria-expanded=false]+#openWiki{display:none}
+#openWiki,.wikiLocate{font-size:13px;line-height:1.4;border:1px solid #b4935b;border-radius:3px;background:#fff8e570;color:#804421;padding:4px 8px}
+#openWiki:hover,.wikiLocate:hover{background:#e6d1a8}
+.wikiLinks{display:flex;align-items:baseline;flex-wrap:wrap;gap:0 8px;font-size:12px;line-height:1.7;overflow-wrap:anywhere;color:#675435;margin:5px 0 1px}
+.wikiLinks>span:last-child{display:inline-flex;align-items:center;flex-wrap:wrap;gap:0 9px}
+.wikiLinks>span:first-child{font-weight:500}
+.wikiLinks[data-state=ambiguous]>span:first-child{color:#993e28}
+.wikiLinks a,#guideContent .wikiLinks a,#detail a[data-link]{color:#22594e;text-decoration-line:underline;text-decoration-color:#47726566;text-underline-offset:3px}
+.wikiLinks a{white-space:nowrap}
+.wikiLinks a[data-link=search],#guideContent .wikiLinks a[data-link=search],#detail a[data-link=search]{text-decoration-style:dotted;color:#895425}
+.wikiLinks a:hover,#guideContent .wikiLinks a:hover,.kin a:hover{color:#7e321a;text-decoration-color:currentColor}
+.story .wikiLinks{border-top:1px solid #bb966652;padding-top:4px}
+#guideContent>.wikiLinks{justify-content:space-between}
+#guideContent>.wikiLinks+.wikiLinks{margin-top:3px}
+#detail .wikiLinks{margin-top:6px}
+#wikiIndex[open]{display:flex;flex-direction:column;width:min(695px,94vw);height:min(765px,90dvh);overflow:hidden;padding:23px 28px 16px}
+#wikiIndex form{position:absolute;right:22px;top:12px}
+#wikiIndex .close{height:42px;width:38px}
+#wikiTitle{font-size:22px;font-weight:500;color:#26443c;letter-spacing:1px;margin-bottom:12px}
+#wikiTabs{display:flex;padding:3px;background:#d5bf923d;gap:3px;border-radius:4px}
+#wikiTabs button{padding:6px;flex:1;font-size:15px;border-radius:3px}
+#wikiTabs [aria-pressed=true]{background:#2c4b43;color:#fff1d6}
+#wikiSearch,#wikiCrowns:not([hidden]){display:flex;gap:9px;margin-top:10px}
+#wikiSearch>*,#wikiCrowns>*{border:1px solid #bda374;border-radius:3px;min-width:0;background:#fff9ee91;font-size:14px;padding:8px}
+#wikiQuery,#wikiCrown{flex:1}
+#wikiStatus{max-width:44%}
+#wikiScope{max-width:46%}
+#wikiCount,#wikiHint{font-size:13px;color:#735731;line-height:1.45;margin:8px 0}
+#wikiHint,#wikiPeriods{margin:8px 0 0;font-size:12px;color:#735731;line-height:1.45}
+#wikiRows{overflow:auto;overscroll-behavior:contain;flex:1;scrollbar-width:thin;scrollbar-color:#b79b6b transparent;border-block:1px solid var(--rule)}
+.wikiResult{padding:12px 6px 11px;border-bottom:1px solid #b394604f;overflow-wrap:anywhere}
+.wikiResult:last-child{border:0}
+.wikiResult strong{font-size:16px;color:#2c443b}
+.wikiResult small{font-size:13px;display:block;color:#765733}
+.wikiResult .wikiLinks{font-size:14px;gap:0 14px;margin:3px 0}
+.wikiResult .wikiLinks>span:last-child{gap:0 14px}
+.wikiResult .wikiLinks a{padding:2px 0}
+.wikiLocate{float:right;margin-left:10px}
+#wikiPath:not([hidden]),.wikiRoutes{display:flex;gap:5px 8px;align-items:center;flex-wrap:wrap;margin-top:6px}
+#wikiPath{font-size:13px;color:#624a29;overflow-wrap:anywhere}
+.wikiJump,.wikiBack,.wikiTitleLink{color:#245648;font-size:13px;line-height:1.5;text-align:left;overflow-wrap:anywhere}
+.wikiJump,.wikiBack{border-radius:3px;padding:3px 7px;background:#3457470e;border:1px solid #34574740}
+.wikiBack{font-weight:600;background:#f7efd9}
+.wikiClear{font-size:12px;color:#754523;margin-left:auto;text-decoration:underline;text-underline-offset:3px}
+.wikiAbstract{font-size:14px;line-height:1.6;margin:6px 0;color:#423b2e}
+.wikiJump[data-to=polities]{color:#7a4a22;border-color:#a879433f;background:#b4844312}
+.wikiTitleLink{font-weight:600;text-decoration:underline;text-underline-offset:3px;text-decoration-color:#34574760}
+.story .wikiJump,#detail .wikiJump{margin-top:4px}
+.wikiJump:hover,.wikiBack:hover,.wikiTitleLink:hover{background:#e6d1a8;color:#6f3716}
+.wikiTenure{display:flex;align-items:center;flex-wrap:wrap;gap:4px 10px;font-size:13px;margin-top:5px;color:#354d44;font-variant-numeric:tabular-nums}
+.wikiTenure>span:first-child{font-weight:600}
+.wikiTenure .wikiLocate{margin-left:auto;padding:2px 7px}
+.wikiMore{width:100%;color:#774b26;padding:12px}
+@media(max-width:660px),(max-height:510px){
+  #openWiki{font-size:12px;padding:2px 7px}
+  #wikiIndex[open]{padding:14px 15px 10px;width:96vw;height:95dvh;max-height:95dvh;max-width:96vw}
+  #wikiTitle{font-size:18px;margin-bottom:7px}
+  #wikiIndex form{right:10px;top:7px}
+  #wikiTabs button{font-size:14px;padding:5px 2px}
+  #wikiSearch,#wikiCrowns:not([hidden]){margin-top:7px;gap:5px}
+  #wikiSearch>*,#wikiCrowns>*{padding:6px;font-size:13px}
+  .wikiTenure{font-size:12px;gap:3px 6px}
+  .wikiTenure .wikiLocate{font-size:12px;padding:2px 5px}
+  .wikiJump,.wikiBack,.wikiTitleLink{font-size:12px}
+  #wikiScope{max-width:50%}
+  .wikiResult{padding:10px 1px}
+  .wikiResult .wikiLinks{font-size:13px;gap:0 9px}
+  #wikiCount,#wikiHint{font-size:12px;margin:5px 0}
+}
+@media(max-width:480px) and (min-height:500px){
+  #wikiSearch{flex-direction:column}
+  #wikiSearch>*{max-width:100%;flex:none;width:100%}
+}
+@media(max-height:430px){
+  #wikiHint,#wikiPeriods{display:none}
+  #wikiTitle{display:inline-block;margin-bottom:2px}
+  #wikiSearch{margin-top:5px}
+}
