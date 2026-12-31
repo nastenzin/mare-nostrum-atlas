@@ -1,0 +1,351 @@
+{
+  "D/cliopatria.geojson.zip": {
+    "count": 13246,
+    "geometries": {
+      "Polygon": 5972,
+      "MultiPolygon": 7274
+    },
+    "invalid": 15,
+    "empty": 0,
+    "bounds": [
+      -170.33604431152344,
+      -55.84754943847656,
+      180.0,
+      83.713623046875
+    ],
+    "repeated_geometry": 1789,
+    "repeated_key_geometry": 0,
+    "types": {
+      "POLITY": 12869,
+      "RELATION": 377
+    },
+    "year_range": [
+      -3400,
+      2024
+    ],
+    "distinct_endpoints": 937,
+    "zero_endpoints": 5,
+    "reversed": 0,
+    "repeated_name_time_type": 0,
+    "regional_panels": {
+      "-3000": {
+        "names": 3,
+        "overlaps_ge_1km2": 0,
+        "largest_overlap_km2": 0
+      },
+      "-2000": {
+        "names": 3,
+        "overlaps_ge_1km2": 0,
+        "largest_overlap_km2": 0.0
+      },
+      "-1200": {
+        "names": 6,
+        "overlaps_ge_1km2": 0,
+        "largest_overlap_km2": 0.0
+      },
+      "-500": {
+        "names": 12,
+        "overlaps_ge_1km2": 1,
+        "largest_overlap_km2": 27926.51
+      },
+      "-27": {
+        "names": 25,
+        "overlaps_ge_1km2": 0,
+        "largest_overlap_km2": 0.0
+      },
+      "117": {
+        "names": 11,
+        "overlaps_ge_1km2": 0,
+        "largest_overlap_km2": 0.0
+      },
+      "395": {
+        "names": 15,
+        "overlaps_ge_1km2": 0,
+        "largest_overlap_km2": 0.0
+      },
+      "800": {
+        "names": 43,
+        "overlaps_ge_1km2": 14,
+        "largest_overlap_km2": 1277227.0
+      },
+      "1000": {
+        "names": 80,
+        "overlaps_ge_1km2": 24,
+        "largest_overlap_km2": 699299.82
+      },
+      "1453": {
+        "names": 83,
+        "overlaps_ge_1km2": 29,
+        "largest_overlap_km2": 710909.9
+      },
+      "1700": {
+        "names": 50,
+        "overlaps_ge_1km2": 17,
+        "largest_overlap_km2": 656714.87
+      },
+      "1789": {
+        "names": 57,
+        "overlaps_ge_1km2": 11,
+        "largest_overlap_km2": 665335.19
+      },
+      "1815": {
+        "names": 66,
+        "overlaps_ge_1km2": 11,
+        "largest_overlap_km2": 534265.72
+      },
+      "1848": {
+        "names": 72,
+        "overlaps_ge_1km2": 11,
+        "largest_overlap_km2": 534135.36
+      },
+      "1871": {
+        "names": 42,
+        "overlaps_ge_1km2": 13,
+        "largest_overlap_km2": 495825.9
+      },
+      "1908": {
+        "names": 41,
+        "overlaps_ge_1km2": 12,
+        "largest_overlap_km2": 2436553.84
+      },
+      "1912": {
+        "names": 41,
+        "overlaps_ge_1km2": 11,
+        "largest_overlap_km2": 2780368.2
+      },
+      "1913": {
+        "names": 42,
+        "overlaps_ge_1km2": 11,
+        "largest_overlap_km2": 2780368.2
+      }
+    }
+  },
+  "aligned.zip": {
+    "count": 159681,
+    "geometries": {
+      "Polygon": 157395,
+      "MultiPolygon": 2286
+    },
+    "invalid": 0,
+    "empty": 0,
+    "bounds": [
+      -180.0,
+      -55.79137,
+      180.0,
+      83.571
+    ],
+    "repeated_geometry": 138649,
+    "repeated_key_geometry": 4,
+    "types": {
+      "POLITY": 151738,
+      "GROUP": 4388,
+      "null": 578,
+      "LEADER": 2712,
+      "EVENT": 170,
+      "ARMY": 95
+    },
+    "year_range": [
+      -3400,
+      2024
+    ],
+    "distinct_endpoints": 508,
+    "zero_endpoints": 0,
+    "reversed": 0,
+    "repeated_name_time_type": 116427,
+    "regional_panels": {
+      "-3000": {
+        "names": 3,
+        "overlaps_ge_1km2": 0,
+        "largest_overlap_km2": 0
+      },
+      "-2000": {
+        "names": 3,
+        "overlaps_ge_1km2": 0,
+        "largest_overlap_km2": 0.0
+      },
+      "-1200": {
+        "names": 6,
+        "overlaps_ge_1km2": 0,
+        "largest_overlap_km2": 0.0
+      },
+      "-500": {
+        "names": 10,
+        "overlaps_ge_1km2": 1,
+        "largest_overlap_km2": 176.89
+      },
+      "-27": {
+        "names": 25,
+        "overlaps_ge_1km2": 2,
+        "largest_overlap_km2": 176.89
+      },
+      "117": {
+        "names": 10,
+        "overlaps_ge_1km2": 6,
+        "largest_overlap_km2": 13.91
+      },
+      "395": {
+        "names": 17,
+        "overlaps_ge_1km2": 7,
+        "largest_overlap_km2": 118.17
+      },
+      "800": {
+        "names": 35,
+        "overlaps_ge_1km2": 14,
+        "largest_overlap_km2": 186.17
+      },
+      "1000": {
+        "names": 73,
+        "overlaps_ge_1km2": 28,
+        "largest_overlap_km2": 261.0
+      },
+      "1453": {
+        "names": 81,
+        "overlaps_ge_1km2": 3,
+        "largest_overlap_km2": 175.83
+      },
+      "1700": {
+        "names": 46,
+        "overlaps_ge_1km2": 0,
+        "largest_overlap_km2": 0.0
+      },
+      "1789": null,
+      "1815": {
+        "names": 61,
+        "overlaps_ge_1km2": 0,
+        "largest_overlap_km2": 0.0
+      },
+      "1848": {
+        "names": 68,
+        "overlaps_ge_1km2": 0,
+        "largest_overlap_km2": 0.0
+      },
+      "1871": {
+        "names": 35,
+        "overlaps_ge_1km2": 0,
+        "largest_overlap_km2": 0.0
+      },
+      "1908": {
+        "names": 31,
+        "overlaps_ge_1km2": 0,
+        "largest_overlap_km2": 0.0
+      },
+      "1912": {
+        "names": 31,
+        "overlaps_ge_1km2": 0,
+        "largest_overlap_km2": 0.04
+      },
+      "1913": {
+        "names": 32,
+        "overlaps_ge_1km2": 0,
+        "largest_overlap_km2": 0.0
+      }
+    }
+  },
+  "land.json": {
+    "count": 1420,
+    "geometries": {
+      "Polygon": 1419,
+      "MultiPolygon": 1
+    },
+    "invalid": 0,
+    "empty": 0,
+    "bounds": [
+      -180.0,
+      -89.998926,
+      180.0,
+      83.599609
+    ],
+    "repeated_geometry": 0,
+    "repeated_key_geometry": 0
+  },
+  "lakes.json": {
+    "count": 412,
+    "geometries": {
+      "Polygon": 412
+    },
+    "invalid": 0,
+    "empty": 0,
+    "bounds": [
+      -165.898486,
+      -50.62002,
+      176.082715,
+      81.940332
+    ],
+    "repeated_geometry": 6,
+    "repeated_key_geometry": 6
+  },
+  "rivers.json": {
+    "count": 462,
+    "geometries": {
+      "MultiLineString": 462
+    },
+    "invalid": 0,
+    "empty": 1,
+    "bounds": [
+      -165.243939,
+      -50.240137,
+      176.325806,
+      73.334904
+    ],
+    "repeated_geometry": 0,
+    "repeated_key_geometry": 0
+  },
+  "W/Cultural-Data/political_shading/roman_empire_ce_117_extent/roman_empire_ce_117_extent.geojson": {
+    "count": 112,
+    "geometries": {
+      "Polygon": 112
+    },
+    "invalid": 1,
+    "empty": 0,
+    "bounds": [
+      -9.487320000000182,
+      22.89549000000079,
+      43.75164000000041,
+      55.16791999999987
+    ],
+    "repeated_geometry": 0,
+    "repeated_key_geometry": 0
+  },
+  "W/Cultural-Data/political_shading/roman_empire_ce_200_provinces/roman_empire_ce_200_provinces.geojson": {
+    "count": 81,
+    "geometries": {
+      "LineString": 81
+    },
+    "invalid": 0,
+    "empty": 1,
+    "bounds": [
+      -8.668990000000122,
+      22.746259999999893,
+      43.12372999999934,
+      52.55955
+    ],
+    "repeated_geometry": 0,
+    "repeated_key_geometry": 0
+  },
+  "place.json": {
+    "id": "423025",
+    "title": "Roma",
+    "point": [
+      12.491689660141725,
+      41.889869746514464
+    ],
+    "features": 0,
+    "locations": 0,
+    "attestations": 5,
+    "valid_in_region": true,
+    "sha256": "573a86d3665d71b701464c9eea47e5c9bdfc5d94ce28a0ece3bd9d25a4f013f2"
+  },
+  "athens.json": {
+    "id": "579885",
+    "title": "Athenae",
+    "point": [
+      23.723954796773654,
+      37.97164747289856
+    ],
+    "features": 0,
+    "locations": 0,
+    "attestations": 5,
+    "valid_in_region": true,
+    "sha256": "2f25735d0b80fac94e078ba8f759cfb20229ef8173105a08edb2be541d46f321"
+  }
+}

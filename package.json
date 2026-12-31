@@ -1,0 +1,32 @@
+{
+  "name": "mare-nostrum-atlas",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "license": "GPL-3.0-only",
+  "scripts": {
+    "start": "python serve.py",
+    "release": "python scripts/release.py",
+    "verify:release": "python scripts/check_release.py",
+    "previews": "node scripts/previews.cjs",
+    "benchmark": "node scripts/performance.cjs",
+    "snapshot": "python scripts/snapshot.py",
+    "test": "node --test tests/*.test.js && python -m unittest discover -s tests",
+    "smoke": "node tests/browser.cjs",
+    "smoke:render": "node tests/render-browser.cjs",
+    "smoke:ck3": "node tests/ck3-browser.cjs",
+    "smoke:bookmarks": "node tests/bookmark-browser.cjs",
+    "smoke:guide": "node tests/guide-browser.cjs",
+    "smoke:openings": "node tests/openings-browser.cjs",
+    "smoke:events": "node tests/event-browser.cjs",
+    "smoke:locations": "node tests/location-browser.cjs",
+    "smoke:continuity": "node tests/continuity-browser.cjs",
+    "smoke:wiki": "node tests/wiki-browser.cjs",
+    "smoke:reading": "node tests/reading-browser.cjs",
+    "terrain": "python scripts/relief.py && node scripts/relief.cjs"
+  },
+  "devDependencies": {
+    "playwright": "1.61.1",
+    "sharp": "0.35.2"
+  }
+}

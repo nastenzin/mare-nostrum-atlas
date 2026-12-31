@@ -1,0 +1,162 @@
+{
+  "-2999": {
+    "largest_overlap_km2": 0,
+    "names": 3,
+    "overlaps_ge_1km2": 0,
+    "sources": {
+      "clio": 3
+    }
+  },
+  "-1999": {
+    "largest_overlap_km2": 0.0,
+    "names": 3,
+    "overlaps_ge_1km2": 0,
+    "sources": {
+      "clio": 3
+    }
+  },
+  "-1199": {
+    "largest_overlap_km2": 0.0,
+    "names": 6,
+    "overlaps_ge_1km2": 0,
+    "sources": {
+      "clio": 6
+    }
+  },
+  "-499": {
+    "largest_overlap_km2": 0.0,
+    "names": 11,
+    "overlaps_ge_1km2": 0,
+    "sources": {
+      "clio": 11
+    }
+  },
+  "-26": {
+    "largest_overlap_km2": 0.0,
+    "names": 25,
+    "overlaps_ge_1km2": 0,
+    "sources": {
+      "clio": 25
+    }
+  },
+  "0": {
+    "largest_overlap_km2": 0.0,
+    "names": 21,
+    "overlaps_ge_1km2": 0,
+    "sources": {
+      "clio": 21
+    }
+  },
+  "1": {
+    "largest_overlap_km2": 0.0,
+    "names": 21,
+    "overlaps_ge_1km2": 0,
+    "sources": {
+      "clio": 21
+    }
+  },
+  "117": {
+    "largest_overlap_km2": 0.0,
+    "names": 11,
+    "overlaps_ge_1km2": 0,
+    "sources": {
+      "clio": 11
+    }
+  },
+  "395": {
+    "largest_overlap_km2": 0.0,
+    "names": 15,
+    "overlaps_ge_1km2": 0,
+    "sources": {
+      "clio": 15
+    }
+  },
+  "800": {
+    "largest_overlap_km2": 15.3,
+    "names": 39,
+    "overlaps_ge_1km2": 1,
+    "sources": {
+      "clio": 39
+    }
+  },
+  "1000": {
+    "largest_overlap_km2": 0.0,
+    "names": 75,
+    "overlaps_ge_1km2": 0,
+    "sources": {
+      "clio": 75
+    }
+  },
+  "1453": {
+    "largest_overlap_km2": 0.0,
+    "names": 79,
+    "overlaps_ge_1km2": 0,
+    "sources": {
+      "clio": 79
+    }
+  },
+  "1700": {
+    "largest_overlap_km2": 13386.74,
+    "names": 43,
+    "overlaps_ge_1km2": 3,
+    "sources": {
+      "clio": 43
+    }
+  },
+  "1789": {
+    "largest_overlap_km2": 0.0,
+    "names": 49,
+    "overlaps_ge_1km2": 0,
+    "sources": {
+      "clio": 49
+    }
+  },
+  "1815": {
+    "largest_overlap_km2": 868.99,
+    "names": 60,
+    "overlaps_ge_1km2": 2,
+    "sources": {
+      "clio": 60
+    }
+  },
+  "1848": {
+    "largest_overlap_km2": 0.0,
+    "names": 65,
+    "overlaps_ge_1km2": 0,
+    "sources": {
+      "clio": 65
+    }
+  },
+  "1871": {
+    "largest_overlap_km2": 0.0,
+    "names": 36,
+    "overlaps_ge_1km2": 0,
+    "sources": {
+      "clio": 36
+    }
+  },
+  "1908": {
+    "largest_overlap_km2": 0.0,
+    "names": 35,
+    "overlaps_ge_1km2": 0,
+    "sources": {
+      "clio": 35
+    }
+  },
+  "1912": {
+    "largest_overlap_km2": 0.0,
+    "names": 36,
+    "overlaps_ge_1km2": 0,
+    "sources": {
+      "clio": 36
+    }
+  },
+  "1913": {
+    "largest_overlap_km2": 0.0,
+    "names": 37,
+    "overlaps_ge_1km2": 0,
+    "sources": {
+      "clio": 37
+    }
+  }
+}

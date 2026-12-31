@@ -1,0 +1,21 @@
+{
+  "clio": {
+    "title":"Cliopatria · Seshat Global History Databank",
+    "credit":"Bennett, Mutch, Tollefson et al. (2025)",
+    "version":"04b4e06bb4cce4f4834a057efbd23d4453619256",
+    "license":"CC BY 4.0",
+    "url":"https://github.com/Seshat-Global-History-Databank/cliopatria/tree/04b4e06bb4cce4f4834a057efbd23d4453619256"
+  },
+  "ne": {
+    "title":"Natural Earth · 1:50m",
+    "credit":"Natural Earth contributors",
+    "license":"Public domain",
+    "url":"https://www.naturalearthdata.com/about/terms-of-use/"
+  },
+  "mna": {
+    "title":"Mare Nostrum Atlas · study mask",
+    "credit":"Mare Nostrum Atlas contributors",
+    "license":"CC BY 4.0",
+    "url":"data/boundaries/mediterranean_region.geojson"
+  }
+}

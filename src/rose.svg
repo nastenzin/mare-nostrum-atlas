@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-55 -55 110 110">
+<g fill="none" stroke="#654726">
+  <circle r="39" stroke-width="1.5"/><circle r="34"/><circle r="31" stroke-width="5" stroke-dasharray=".6 2.44"/>
+  <circle r="23" stroke="#ae7a39"/><circle r="42" stroke-width=".7"/>
+</g>
+<defs>
+  <g id="fin" stroke="#523718" stroke-width=".9" stroke-linejoin="round">
+    <path d="M0 0L-7 -7L0 -53L7 -7Z" fill="#f8eacf"/>
+    <path d="M0 0L7 -7L0 -53Z" fill="#264b4b"/>
+  </g>
+  <g id="cross"><use href="#fin"/><use href="#fin" transform="rotate(90)"/><use href="#fin" transform="rotate(180)"/><use href="#fin" transform="rotate(270)"/></g>
+</defs>
+<use href="#cross" transform="rotate(45) scale(.74)"/><use href="#cross"/>
+<circle r="6" fill="#f7e8c3" stroke="#59411d"/><circle r="3.5" fill="#985233"/>
+</svg>

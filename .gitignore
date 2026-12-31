@@ -1,0 +1,11 @@
+.audit/
+__pycache__/
+*.pyc
+node_modules/
+.venv/
+dist/
+.local-ck3/
+*.ck3
+*.ck3.bak
+.env
+.env.*
